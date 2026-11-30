@@ -685,6 +685,12 @@ main.main-compact {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
+@media (max-width: 370px) {
+  main:has(> .hero:is([aria-labelledby="contact-hero-title"], [aria-labelledby="higher-ed-hero-title"])) :is(.hero-grid, .tile-grid.two) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .tile {
   background: var(--panel);
   border: 1px solid rgba(11, 61, 46, 0.08);
