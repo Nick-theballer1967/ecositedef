@@ -1162,13 +1162,13 @@ blockquote {
   box-shadow: 0 24px 52px rgba(11, 61, 46, 0.28);
 }
 
-.section-contact-decisive .eyebrow,
+.section.contact .section-header > .eyebrow,
 .section-contact-decisive h2 {
-  color: #f7fff9;
+  color: var(--accent-strong);
 }
 
 .section-contact-decisive .section-intro {
-  color: rgba(243, 255, 249, 0.82);
+  color: var(--text);
 }
 
 .section-contact-decisive .btn.primary {
