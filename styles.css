@@ -589,6 +589,78 @@ main.main-compact {
   align-items: center;
 }
 
+.case-metric {
+  background: var(--panel);
+  border: 1px solid rgba(11, 61, 46, 0.1);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 14px 30px rgba(11, 61, 46, 0.1);
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.case-metric strong {
+  display: block;
+  color: var(--accent-strong);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.05;
+}
+
+.case-metric span {
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.university-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.university-results .case-metric {
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+.university-results p,
+.results-source {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.university-results p {
+  margin: 0;
+}
+
+@media (720px < width <= 920px) {
+  body:has(.university-results) .topbar .brand-mark {
+    width: 138px;
+    height: 54px;
+  }
+
+  body:has(.university-results) .nav-links {
+    gap: 0.35rem;
+  }
+
+  body:has(.university-results) .nav-links a {
+    padding-inline: 0.45rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .university-results {
+    grid-template-columns: 1fr;
+  }
+
+  .university-results .case-metric {
+    min-height: 0;
+  }
+}
+
 .proof-preview-points {
   list-style: none;
   margin: 0 0 1rem;
