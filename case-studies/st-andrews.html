@@ -215,6 +215,41 @@
       background: rgba(31, 174, 138, 0.08);
     }
 
+    .webinar-player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 16px;
+      background: #0b3d2e;
+      display: block;
+    }
+
+    .webinar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    #webinar-recording {
+      scroll-margin-top: 6rem;
+    }
+
+    #play-st-andrews-webinar {
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #play-st-andrews-webinar[hidden] {
+      display: none;
+    }
+
+    .webinar-note {
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
     @media (max-width: 960px) {
       .case-hero-grid,
       .case-copy-grid,
@@ -358,6 +393,20 @@
       </div>
       <p>The University also reported an <strong>8–10% reduction in annual gas consumption</strong> and a <strong>30% reduction in gas consumption during the AI on/off exercise</strong>.</p>
       <p class="results-source">Source: University of St Andrews, Amanda Cook and Michal Rosa, presentation at the national Net Zero Hubs webinar, 15 December 2026 — <cite>What Can AI Add to an Optimised BMS?</cite></p>
+    </section>
+
+    <section id="webinar-recording" class="section case-panel" aria-labelledby="recording-title">
+      <div class="section-header">
+        <p class="eyebrow">Net Zero Hubs webinar · 15 December 2026</p>
+        <h2 id="recording-title">What Can AI Add to an Optimised BMS?</h2>
+        <p>Watch the full webinar to hear directly from Amanda Cook and Michal Rosa at the University of St Andrews, alongside EcoAI and Myrspoven, about the additional energy savings achieved through dynamic HVAC optimisation using existing BMS infrastructure.</p>
+      </div>
+      <div id="webinar-player-container"></div>
+      <div class="webinar-actions">
+        <button class="btn primary" type="button" id="play-st-andrews-webinar" data-ga-event="watch_st_andrews_webinar" data-ga-link-text="Play webinar on this page" data-ga-section="st_andrews_recording" hidden>Play webinar on this page</button>
+        <a class="btn secondary" href="https://www.youtube.com/watch?v=4982ymPZTKI" target="_blank" rel="noopener noreferrer" data-ga-event="watch_st_andrews_webinar" data-ga-link-text="Watch on YouTube" data-ga-section="st_andrews_recording">Watch on YouTube</a>
+      </div>
+      <p id="webinar-privacy-note" class="webinar-note" hidden>The video is loaded from YouTube only when you choose to play it.</p>
     </section>
 
     <section class="section case-panel" aria-labelledby="selection-title">
@@ -547,6 +596,30 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var button = document.getElementById('play-st-andrews-webinar');
+      var container = document.getElementById('webinar-player-container');
+      var note = document.getElementById('webinar-privacy-note');
+      if (!button || !container || !note) return;
+      button.hidden = false;
+      note.hidden = false;
+      button.addEventListener('click', function () {
+        if (container.querySelector('iframe')) return;
+        var player = document.createElement('iframe');
+        player.className = 'webinar-player';
+        player.title = 'What Can AI Add to an Optimised BMS? – webinar recording';
+        player.src = 'https://www.youtube-nocookie.com/embed/4982ymPZTKI?autoplay=1';
+        player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        container.appendChild(player);
+        player.focus();
+        button.hidden = true;
+        note.hidden = true;
+      });
+    })();
+  </script>
   <script src="../site.js"></script>
   <!-- Start of HubSpot Embed Code -->
   <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/139505431.js"></script>
